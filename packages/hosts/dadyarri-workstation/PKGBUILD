@@ -1,7 +1,7 @@
 # Personal environment metapackage
 pkgname=dadyarri-workstation
 pkgver=1.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Personal workstation environment'
 arch=('any')
 license=('0BSD')
