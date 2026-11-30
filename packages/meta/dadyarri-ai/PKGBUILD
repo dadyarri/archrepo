@@ -1,0 +1,16 @@
+# Personal environment metapackage
+pkgname=dadyarri-ai
+pkgver=1.0
+pkgrel=1
+pkgdesc='Personal ai environment'
+arch=('any')
+license=('0BSD')
+depends=(
+  'ggml-vulkan'
+  'llama-cpp'
+  'opencode'
+)
+
+package() {
+  install -d "$pkgdir"
+}

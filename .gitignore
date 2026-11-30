@@ -1,0 +1,6 @@
+/out/
+/old/
+/stage/
+/assets.txt
+*.pkg.tar.zst
+*.pkg.tar.zst.sig

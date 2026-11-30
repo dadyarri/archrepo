@@ -1,0 +1,26 @@
+# Personal environment metapackage
+pkgname=dadyarri-desktop
+pkgver=1.0
+pkgrel=1
+pkgdesc='Personal desktop environment'
+arch=('any')
+license=('0BSD')
+depends=(
+  'discord'
+  'flatpak'
+  'happ-desktop-bin'
+  'libreoffice-fresh'
+  'localsend-bin'
+  'obsidian'
+  'okular'
+  'qbittorrent'
+  'syncthing'
+  'syncthingtray'
+  'telegram-desktop'
+  'ungoogled-chromium-bin'
+  'zen-browser-bin'
+)
+
+package() {
+  install -d "$pkgdir"
+}

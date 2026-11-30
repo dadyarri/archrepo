@@ -1,0 +1,72 @@
+name: Build and publish metapackages
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'packages/**'
+      - 'scripts/**'
+      - '.github/workflows/build.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: personal-package-repository
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build in Arch Linux
+        run: |
+          mkdir -p out
+          docker run --rm \
+            -v "$PWD:/src:ro" -v "$PWD/out:/out" \
+            archlinux:base-devel bash /src/scripts/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: metapackages
+          path: out/*.pkg.tar.zst
+          if-no-files-found: error
+  publish:
+    if: github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: metapackages
+          path: out
+      - name: Fetch previously published packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p old stage
+          if gh release view packages --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release view packages --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' > assets.txt
+            if grep -Eq '\.pkg\.tar\.zst(\.sig)?$' assets.txt; then
+              gh release download packages --repo "$GITHUB_REPOSITORY" --pattern '*.pkg.tar.zst*' --dir old
+            fi
+          fi
+      - name: Sign packages and generate index
+        env:
+          ARCHREPO_GPG_PRIVATE_KEY: ${{ secrets.ARCHREPO_GPG_PRIVATE_KEY }}
+          REPO_GPG_PASSPHRASE: ${{ secrets.REPO_GPG_PASSPHRASE }}
+          REPO_GPG_FINGERPRINT: ${{ vars.REPO_GPG_FINGERPRINT }}
+        run: |
+          docker run --rm --network none \
+            -e REPO_GPG_PRIVATE_KEY -e REPO_GPG_PASSPHRASE -e REPO_GPG_FINGERPRINT \
+            -v "$PWD/scripts:/scripts:ro" -v "$PWD/out:/new:ro" \
+            -v "$PWD/old:/old:ro" -v "$PWD/stage:/stage" \
+            archlinux:base-devel bash /scripts/index.sh
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/publish.sh stage old

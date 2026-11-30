@@ -1,0 +1,20 @@
+# Personal environment metapackage
+pkgname=dadyarri-devel
+pkgver=1.0
+pkgrel=1
+pkgdesc='Personal development environment'
+arch=('any')
+license=('0BSD')
+depends=(
+  'cmake'
+  'crystal'
+  'mise'
+  'postgresql'
+  'shellcheck'
+  'visual-studio-code-bin'
+  'zed'
+)
+
+package() {
+  install -d "$pkgdir"
+}

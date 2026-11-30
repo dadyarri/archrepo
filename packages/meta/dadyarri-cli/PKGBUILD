@@ -1,0 +1,25 @@
+# Personal environment metapackage
+pkgname=dadyarri-cli
+pkgver=1.0
+pkgrel=1
+pkgdesc='Personal cli environment'
+arch=('any')
+license=('0BSD')
+depends=(
+  'borg'
+  'chezmoi'
+  'git-delta'
+  'github-cli'
+  'gum'
+  'ouch'
+  'starship'
+  'tree'
+  'uv'
+  'wl-clipboard'
+  'xdg-ninja-git'
+  'zellij'
+)
+
+package() {
+  install -d "$pkgdir"
+}

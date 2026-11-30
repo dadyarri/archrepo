@@ -1,0 +1,18 @@
+# Personal environment metapackage
+pkgname=dadyarri-virtualization
+pkgver=1.0
+pkgrel=1
+pkgdesc='Personal virtualization environment'
+arch=('any')
+license=('0BSD')
+depends=(
+  'docker'
+  'docker-buildx'
+  'docker-compose'
+  'virtualbox'
+  'virtualbox-host-dkms'
+)
+
+package() {
+  install -d "$pkgdir"
+}

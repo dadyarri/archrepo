@@ -1,0 +1,20 @@
+# Personal environment metapackage
+pkgname=dadyarri-workstation
+pkgver=1.0
+pkgrel=1
+pkgdesc='Personal workstation environment'
+arch=('any')
+license=('0BSD')
+depends=(
+  'cachyos-gaming-applications'
+  'dadyarri-ai'
+  'dadyarri-cli'
+  'dadyarri-desktop'
+  'dadyarri-development'
+  'dadyarri-media'
+  'dadyarri-virtualization'
+)
+
+package() {
+  install -d "$pkgdir"
+}

@@ -1,0 +1,21 @@
+# Personal environment metapackage
+pkgname=dadyarri-media
+pkgver=1.0
+pkgrel=1
+pkgdesc='Personal media environment'
+arch=('any')
+license=('0BSD')
+depends=(
+  'cuetools'
+  'easytag'
+  'gifsicle'
+  'obs-studio'
+  'optipng'
+  'python-mutagen'
+  'vlc'
+  'yt-dlp'
+)
+
+package() {
+  install -d "$pkgdir"
+}
