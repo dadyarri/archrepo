@@ -62,7 +62,7 @@ jobs:
           REPO_GPG_FINGERPRINT: ${{ vars.REPO_GPG_FINGERPRINT }}
         run: |
           docker run --rm --network none \
-            -e REPO_GPG_PRIVATE_KEY -e REPO_GPG_PASSPHRASE -e REPO_GPG_FINGERPRINT \
+            -e ARCHREPO_GPG_PRIVATE_KEY -e REPO_GPG_PASSPHRASE -e REPO_GPG_FINGERPRINT \
             -v "$PWD/scripts:/scripts:ro" -v "$PWD/out:/new:ro" \
             -v "$PWD/old:/old:ro" -v "$PWD/stage:/stage" \
             archlinux:base-devel bash /scripts/index.sh
