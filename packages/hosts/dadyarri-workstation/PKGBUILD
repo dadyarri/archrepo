@@ -10,7 +10,7 @@ depends=(
   'dadyarri-ai'
   'dadyarri-cli'
   'dadyarri-desktop'
-  'dadyarri-development'
+  'dadyarri-devel'
   'dadyarri-media'
   'dadyarri-virtualization'
 )
